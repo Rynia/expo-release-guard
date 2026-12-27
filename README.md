@@ -2,9 +2,8 @@
 ### Catch Expo release blockers in 3 seconds before EAS does.
 **Locally audits Apple Privacy Manifests (`ITMS-91053`), Android `versionCode`, permissions & EAS profiles before store submission.**
 
-```bash
-npx expo-release-guard
-```
+> [!WARNING]
+> This repository is **not associated** with the `expo-release-guard` package currently published on npm. Running `npx expo-release-guard`, or installing that name, runs code from a different publisher, not the code in this repository.
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT License" />
@@ -64,26 +63,6 @@ Submitting an Expo build to EAS takes **30–45 minutes in cloud queues**, only 
 
 ---
 
-## 🚀 Quick Run (Zero Install Required)
-
-Run directly in the root of your Expo project:
-
-```bash
-npx expo-release-guard
-```
-
-To audit a specific project directory:
-```bash
-npx expo-release-guard ./path/to/expo-app
-```
-
-For automated CI/CD pipelines (exits with code `1` on critical failures):
-```bash
-npx expo-release-guard --json
-```
-
----
-
 ## 🔍 Audits & Rules Included
 
 | Category | What it Checks | Severity |
@@ -95,33 +74,6 @@ npx expo-release-guard --json
 | **EAS Build Configuration** | Verifies `eas.json` has a designated `production` build profile. | 🚨 High |
 | **Secret Hygiene** | Scans `.env` files for high-entropy secrets and private keys prefixed with `EXPO_PUBLIC_`. | 🚨 Critical |
 | **Strict Typecheck** | Runs `tsc --noEmit` and checks for zero compile errors. | ⚠️ Warning |
-
----
-
-## 🛠️ GitHub Actions CI Gate
-
-Block pull requests or failed releases automatically before EAS builds trigger:
-
-```yaml
-name: Pre-Flight Store Audit
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-
-jobs:
-  audit:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm ci
-      - name: Run Expo Release Guard
-        run: npx expo-release-guard
-```
 
 ---
 
